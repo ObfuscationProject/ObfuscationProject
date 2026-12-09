@@ -191,6 +191,21 @@ hangup on logout, relogin), the 20-case guest TTY/session/job-control probe
 Receipts: ObfuscationEvidence `receipts/ObfuscationOS@b0fc7d1/feat/getty-login/`
 and `receipts/ObfuscationKernel@72eb905/fix/jobctl-native-stop/`.
 
+Merged 2026-12-09: Kernel `feat/net-socket-options` (PR #21, module ABI 83, UAPI
+stays 0.17.0) with OS `feat/net-socket-options` (OS PR #16, the ABI 83
+consumer); tag `sdk-abi83-uapi0.17` in both. Connect follows Linux's stream
+states (EALREADY during the handshake, EISCONN once connected, the error or
+ECONNABORTED after a failed attempt, which disconnects so the socket can
+reconnect; a send without a connection is EPIPE), and getsockopt/setsockopt
+cover SO_REUSEADDR, SO_KEEPALIVE, SO_SNDBUF, SO_RCVBUF, SO_ACCEPTCONN,
+SO_PROTOCOL, SO_DOMAIN and TCP_NODELAY with Linux's ENOPROTOOPT and
+level/length rules (stored flags do not change behaviour yet). Exit evidence:
+the OS socketcall guest fixture reports `reconnect=pass options=pass` on i386,
+mips and ppc; the ten-profile matrix (kernel `xmake test`, SDK export, OS
+build, `net_probe` clean and with 10 % loss, `qemu-distro --require-native`)
+passes (kernel `docs/qualification/NET_CORE.md`). `feat/smp-scaling` takes
+module ABI 84 when it merges.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

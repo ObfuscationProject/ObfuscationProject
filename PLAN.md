@@ -206,6 +206,29 @@ build, `net_probe` clean and with 10 % loss, `qemu-distro --require-native`)
 passes (kernel `docs/qualification/NET_CORE.md`). `feat/smp-scaling` takes
 module ABI 84 when it merges.
 
+Merged 2026-12-10: OS `chore/musl-ci` (OS PR #17, closes OS #7, no ABI
+change). CI builds musl 1.2.5 and BusyBox 1.37.0 from their pinned archives,
+stages the ext4 userland image, boots it with `--require-native` and runs the
+BusyBox gate on x86_64 and arm32 (54/54 sh checks; suite 134 pass, the 8
+reviewed failures, 9 untested); ppc stays on the okcrt lane until SysToolchain
+#1. The x86 BIOS disk boot gets `-m 512M` like every other profile (128 MiB
+left `bzip2 -9` out of memory with the current debug kernel). The archive fetch
+from busybox.net times out on runners at times; a mirror is still open.
+Receipts: ObfuscationEvidence `receipts/ObfuscationOS@1da0b14/chore/musl-ci/`.
+
+Merged 2026-12-10: OS `feat/net-services-userland` (OS PR #18, WT2.3 services,
+no ABI change; tag `p2-net-services`). `netd`, `resolve`, `sntp`, `ip` and
+`fetch` are static musl programs on a pure-C protocol library (DHCPv4 client
+state machine, DNS, SNTP, HTTP/1.1, SHA-256), staged only when configured.
+Exit evidence: the HTTP gate (netd, `ip`, DNS, sntp and three verified
+fetches over IPv4, chunked through a CNAME and IPv6) passes 8/8 on ten
+profiles, clean and with 10 % loss plus reordering, against the scripted
+services peer (OS `docs/qualification/NET_SERVICES.md`). Still open: a
+DHCP-acquired address needs kernel work (privileged ports for root, UDP
+setsockopt and broadcast, a 0.0.0.0 source, user-space interface
+configuration; an ABI change), so netd falls back to the static link. Receipts:
+ObfuscationEvidence `receipts/ObfuscationOS@174dd16/feat/net-services-userland/`.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

@@ -229,6 +229,26 @@ setsockopt and broadcast, a 0.0.0.0 source, user-space interface
 configuration; an ABI change), so netd falls back to the static link. Receipts:
 ObfuscationEvidence `receipts/ObfuscationOS@174dd16/feat/net-services-userland/`.
 
+Merged 2026-12-13: Kernel `feat/net-config` (PR #22, WT2.3 follow-up, module
+ABI 84, UAPI stays 0.17.0) with OS `feat/net-config` (OS PR #19); tag
+`sdk-abi84-uapi0.17` in both. The kernel reconfigures IPv4 at run time (set
+and clear the address, routes, link up/down, following Linux devinet/FIB rules
+with one address per interface). Linux sockets gain the eth0 interface and
+routing ioctls (SIOCGIFCONF through SIOCADDRT/SIOCDELRT). UDP gains setsockopt
+with `SO_BROADCAST` and `SO_BINDTODEVICE`, broadcast send, a 0.0.0.0 source,
+ports below 1024 for euid 0 only, and blocking sends. netd applies and renews
+its DHCP lease and falls back to static; `ip addr|route|link` changes work.
+Exit evidence: the services gate passes 8/8 on ten profiles with
+`--require-dhcp`, clean and with 10 % loss plus reordering, and `--renew` 9/9
+(OS `docs/qualification/NET_SERVICES.md`). Still open: no route listing or
+rtnetlink, no native `SO_BROADCAST`, and netd is not yet supervised (WT3.5).
+Branches pushed and awaiting merge restack from 84: `feat/smp-scaling` (kernel
+PR #23 / OS PR #20, moves to 85), `feat/storage-durable` with
+`fix/mkfs-e2fsprogs` (85), `feat/module-loader` with `feat/drivers-as-modules`
+(86), `feat/display-input-uapi` with `feat/display-input-drivers` (87).
+Receipts: ObfuscationEvidence `receipts/ObfuscationKernel@0940a47/feat/net-config/`
+and `receipts/ObfuscationOS@411bd82/feat/net-config/`.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

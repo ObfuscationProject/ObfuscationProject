@@ -249,6 +249,32 @@ PR #23 / OS PR #20, moves to 85), `feat/storage-durable` with
 Receipts: ObfuscationEvidence `receipts/ObfuscationKernel@0940a47/feat/net-config/`
 and `receipts/ObfuscationOS@411bd82/feat/net-config/`.
 
+Merged 2026-12-14: Kernel `feat/smp-scaling` (PR #23, WT2.1 follow-up, module
+ABI 85 over net-config's 84, UAPI stays 0.17.0) with OS `feat/smp-scaling` (OS
+PR #20); tag `sdk-abi85-uapi0.17` in both. Work packages WP0a–WP7c and WP7d-0
+take scheduling, waits, futexes, signals, the I/O families (fd, VFS, pipe,
+AF_UNIX, PTY/tty, poll/select, UDP/TCP, the network poller), hotplug and
+process reads off the big kernel lock. Per-CPU run queues, ranked locks with
+depth asserts (`docs/modules/locking.md`) and an exact poll audit with
+owed-wake marks support this. The section machinery is gone (`smp_sections`
+became `smp_unlocked`; `=n` still forces everything under the BKL). net-config's
+interface ioctls now run under the network service gate. The OS gains `/sys`
+CPU hotplug, `chcpu` and an SMP stress probe that requires those calls to run
+lock-free on two or more CPUs. Exit evidence: SMP stress matrix 24/24, 4-vCPU
+repeats 12/12 with every check counter 0, `qemu-distro --require-native` 10/10,
+the net-services DHCP gates on x86_64, arm32, ppc and rv64, and kernel CI 78/78
+on GitHub (kernel `docs/qualification/SMP_SCALING_WP*.md`). Fixes found on the
+way: a poll lost wakeup, an rv64 user-copy null Space walk, and two hosted
+model-test races (`test_group_transition`). The native_vm CI job is split into
+five two-profile jobs. Still open: WP7d (fork, clone, exec, exit, wait, setpgid,
+setsid and credential setters under the BKL; `SMP_SCALING_WP7D.md`), a
+per-process signal gate, and multi-threaded free calls. PRs open and awaiting
+an ABI restack from 85: storage-durable (kernel PR #24 / OS PR #21) moves to 86,
+module-loader (PR #25 / OS PR #22) to 87, and display-input (PR #26 / OS PR #23,
+stacked on module-loader) to 88. Receipts: ObfuscationEvidence
+`receipts/ObfuscationKernel@{f77358d,c651410,2015edc,3675b18,cf8126e,88451bb,29793c4}/feat/smp-scaling/`
+and `receipts/ObfuscationOS@{a439ac4,2ec8a9a}/feat/smp-scaling/`.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

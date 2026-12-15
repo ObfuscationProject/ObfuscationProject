@@ -10,7 +10,7 @@
     "ObfuscationKernel": {
       "url": "https://github.com/ObfuscationProject/ObfuscationKernel.git",
       "branch": "main",
-      "commit": "608d891aab8bb418490232d9846c6c2234e74050"
+      "commit": "7b613ba459e0df8a49246590653fb7f68b5c852b"
     },
     "ObfuscationOS": {
       "url": "https://github.com/ObfuscationProject/ObfuscationOS.git",

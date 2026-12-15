@@ -275,6 +275,32 @@ stacked on module-loader) to 88. Receipts: ObfuscationEvidence
 `receipts/ObfuscationKernel@{f77358d,c651410,2015edc,3675b18,cf8126e,88451bb,29793c4}/feat/smp-scaling/`
 and `receipts/ObfuscationOS@{a439ac4,2ec8a9a}/feat/smp-scaling/`.
 
+Merged 2026-12-15: Kernel `feat/storage-durable` (PR #24, WT2.4, module ABI 86
+over smp-scaling's 85, UAPI stays 0.17.0) with OS `fix/mkfs-e2fsprogs` (OS PR
+#21); tag `sdk-abi86-uapi0.17` in both. The kernel's ext4 writer becomes
+durable: a JBD2 ordered-mode journal with replay at mount, metadata checksums,
+write-back through the page cache, and a clean seal at shutdown
+(`docs/qualification/EXT4_DURABLE_WRITER.md`). The OS root is journalled ext4
+made with a pinned e2fsprogs. Under the new locking, ext4 `concurrent_io()`
+runs under the fs_provider gate (rank 18) with no new lock, housekeeping runs
+in CPU 0's BKL-free window, `freeze_clean` stays under the BKL, and SpaceTable
+takes arch_spaces. Exit evidence:
+- hosted suite 171/0 and durable lanes 61 PASS;
+- build-and-test 10/10 and SDK contracts 13/13;
+- OS matrix 20/20 and OS unit tests 151;
+- the pinned Linux ext4 round-trip gate (7 round trips, 14 replays);
+- 4-vCPU durable runs on x86_64, aarch64 and rv64 with lock_violations=0;
+- kernel CI 78/78 on GitHub, after one rerun of a shard whose x86_64 probe
+  build failed on the runner and passed locally on ten profiles.
+
+The SMP stress probe EIO seen during this work is not storage: it was the OS
+Virtio block driver's 5 s request deadline retiring the disk during a host
+flush stall (OS PR #24, `fix/smp-stress-eio`, open). Next in restack order:
+module-loader (PR #25 / OS PR #22, ABI 87), then display-input (PR #26 / OS PR
+#23, ABI 88). Receipts: ObfuscationEvidence
+`receipts/ObfuscationKernel@{c231cb7,b036e34,992ef0c,750ea30,3b4dab2}/feat/storage-durable/`
+and `receipts/ObfuscationOS@{e941829,e32a86a,5c2fd60,44aef91,3ae26f5}/fix/mkfs-e2fsprogs/`.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

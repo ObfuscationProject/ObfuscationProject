@@ -329,6 +329,31 @@ Receipts: ObfuscationEvidence
 `receipts/ObfuscationKernel@8f1d187/fix/firmware-handoff-inputs/` and
 `receipts/ObfuscationKernel@90dc0ab/fix/native-probes/`.
 
+Merged 2026-12-16: Kernel `feat/display-input-uapi` (PR #26, WT2.6, module ABI
+88 over module-loader's 87, UAPI stays 0.17.0) with OS
+`feat/display-input-drivers` (OS PR #23); tag `sdk-abi88-uapi0.17` in both. The
+kernel adds a seat0 UAPI: a seat lease, dumb buffers as page-pool files,
+present with a software vblank, and input queues; blocked display and input
+readers wait on `device_read` (wait reason 17) with owed wakes, and
+Ctrl+Alt+Backspace revokes the lease back to the rescue GUI. Under the
+smp-scaling locking, seat0 state stays under the BKL and `display_service` runs
+in the runtime's housekeeping. The OS adds virtio-gpu, ramfb, virtio-input,
+PS/2, xHCI and USB HID driver modules, acquired at boot under the BKL. Exit
+evidence:
+- kernel build-and-test 72/72, hosted models 20/20, hosted suite 173/0, SDK
+  contracts 11/11, durable sanitize lane, kernel CI 78/78 on GitHub;
+- the four native probes 40/40 after merging main's probe fixes;
+- OS ten-profile qemu-distro and seat0 gate 10/10, four-CPU seat0 and SMP
+  stress on x86_64, aarch64 and rv64 6/6 with every SMP check counter at 0,
+  distro and musl-userland lanes pass.
+USB HID on Arm and RISC-V, and W^X for module sections, remain open. This closes
+the P2 table. Next: the P3 shared musl loader (`feat/shared-loader-support` /
+`feat/shared-musl-loader`, to restack to ABI 89), `feat/packages-installer`
+and `feat/compositor` (first increments on unmerged branches).
+Receipts: ObfuscationEvidence
+`receipts/ObfuscationKernel@{1917bd6,bfea246,50352c7,3219b9a,30783ff,b72734c}/feat/display-input-uapi/`
+and `receipts/ObfuscationOS@{dcbf1f0,ad35175,b6a3e82,0e15f3f,3a12ed6}/feat/display-input-drivers/`.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-16T03:57:29+00:00",
+ "generated": "2026-12-16T08:40:04+00:00",
  "heads": {
   "ObfuscationOS": "c1ae377b96d9",
-  "ObfuscationKernel": "9941049bca14",
+  "ObfuscationKernel": "92d4885965bf",
   "SysToolchain": "20e7f682d6a5",
-  "ObfuscationProject": "9ad7e1575554",
+  "ObfuscationProject": "d904d52da15f",
   "ObfuscationEvidence": "511de2402680"
  },
  "checks_run": true,
@@ -484,7 +484,7 @@
     {
      "command": "python3 -B scripts/check_runtime_split.py",
      "ok": true,
-     "detail": "src/user/runtime/diagnostics.cpp: 92 lines"
+     "detail": "src/user/runtime/display.cpp: 466 lines"
     }
    ]
   },

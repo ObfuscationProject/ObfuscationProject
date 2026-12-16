@@ -301,6 +301,34 @@ module-loader (PR #25 / OS PR #22, ABI 87), then display-input (PR #26 / OS PR
 `receipts/ObfuscationKernel@{c231cb7,b036e34,992ef0c,750ea30,3b4dab2}/feat/storage-durable/`
 and `receipts/ObfuscationOS@{e941829,e32a86a,5c2fd60,44aef91,3ae26f5}/fix/mkfs-e2fsprogs/`.
 
+Merged 2026-12-15: Kernel `fix/firmware-handoff-inputs` (PR #27) and
+`fix/native-probes` (PR #28) repair the four native QEMU probes (firmware
+handoff, runtime frames, qualified memory, object isolation): they freeze the
+headers their sources include, link the per-CPU and clock units, and use a 16 MiB
+BIOS extent; 40/40 rows pass on ten profiles. Then Kernel `feat/module-loader`
+(PR #25, WT2.5, module ABI 87, UAPI stays 0.17.0) with OS
+`feat/drivers-as-modules` (OS PR #22); tag `sdk-abi87-uapi0.17` in both. The
+kernel relocates and links ELF modules on ten profiles against an export table,
+with dependency counts, unload refusal, file loads and an rv64 remote fence.i
+code-sync; modules share lock state through `ok/core/kernel_state.hpp`. The OS
+virtio blk, rng and net drivers are native modules loaded at boot, and the
+durable root seals through the published block driver. Exit evidence:
+- kernel build-and-test 70/70, module-loader gates 10/10, hosted models 20/20,
+  hosted suite 172/0, SDK contracts 109 OK, durable lane 61 PASS;
+- after merging main's probe fixes, the four native probes 40/40 and kernel CI
+  78/78 on GitHub;
+- OS qemu-distro 10/10 with `code_sync=pass`, SMP stress 6/6 on four CPUs,
+  distro and musl-userland lanes pass;
+- arm32 musl-shell needs more than CI's 300 s on this host about as often as main.
+W^X for module sections is not done: no profile has per-page kernel mappings
+yet. Next: display-input (PR #26 / OS PR #23, ABI 88), then the P3 shared musl
+loader (`feat/shared-loader-support` / `feat/shared-musl-loader`, ABI 89).
+Receipts: ObfuscationEvidence
+`receipts/ObfuscationKernel@{256f52b,5493255,355d0be,f97e3aa,90b185d}/feat/module-loader/`,
+`receipts/ObfuscationOS@{5c9afaf,f8849a6,8a4ad9e,9446df3}/feat/drivers-as-modules/`,
+`receipts/ObfuscationKernel@8f1d187/fix/firmware-handoff-inputs/` and
+`receipts/ObfuscationKernel@90dc0ab/fix/native-probes/`.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

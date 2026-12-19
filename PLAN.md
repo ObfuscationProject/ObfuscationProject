@@ -430,6 +430,32 @@ The OS guest power-action and log-rotation gates were not re-run on the
 merged trees. Next: ext4 names and sockets (PR #38, ABI 92), then the seat0
 input queue (PR #37, ABI 93) with virtio-input (OS PR #33).
 
+Merged 2026-12-19: Kernel `fix/ext4-names-and-sockets` (PR #38, module ABI
+92 over platform-power's 91; tag `sdk-abi92-uapi0.17` in the kernel only, no
+OS counterpart) and `fix/seat-input-queue` (PR #37, module ABI 93) with OS
+`fix/virtio-input-queue` (OS PR #33); tag `sdk-abi93-uapi0.17` in both, UAPI
+stays 0.17.0. ext4 names reach 255 bytes across lookup, create, rename,
+readdir, htree and the durable writer, directory listings page in 32 entries,
+and the durable writer creates AF_UNIX socket inodes (the RAM tree keeps 31
+bytes and now answers ENAMETOOLONG). seat0 holds 512 input records per device
+and copies reads out through a 64-record chunk; the OS virtio-input driver
+keeps 64 buffers and a 256-event staging ring, so a 100-key burst arrives
+whole and in order. The OS requires 93 directly (it never pinned 92). Exit
+evidence:
+- GitHub CI: kernel pull-request runs 39/39 on both after merging their
+  predecessor and restacking; OS pull-request run 8/8 against kernel main at
+  93 after merging OS main (no conflicts). The first OS run failed the
+  musl-userland BusyBox gate on x86_64 and arm32 because the seven old-style
+  cases listed as failing on the 31-byte name limit now pass with 255-byte
+  ext4 names; they left `ports/busybox/testsuite-gate.txt`;
+- locally: x86_64 builds and `xmake test` 2/2, the ext4 names-and-sockets
+  model (e2fsck clean, debugfs sees socket inodes and 255-byte names), the
+  seat0 display model, and SDK contract tests with the paired OS consumer at
+  92 and 93.
+The OS input-burst and desktop guest gates were not re-run on the merged
+trees. All open kernel and OS PRs of this round are merged; module ABI 94 is
+reserved for `feat/gpu-k1`.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

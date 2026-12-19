@@ -411,6 +411,25 @@ evidence:
 The guest compositor and desktop gates were not re-run on the merged trees.
 Next: platform power (PR #35, ABI 91) with the services (OS PR #30).
 
+Merged 2026-12-19: Kernel `feat/platform-power` (PR #35, module ABI 91 over
+linux-desktop-abi's 90, UAPI stays 0.17.0) with OS `feat/services-complete`
+(OS PR #30, WT3.5); tag `sdk-abi91-uapi0.17` in both. Each kernel profile
+compiles its own platform power backend and discovers it at boot (ACPI PM1
+S5 and the 8042 or FADT reset on x86, PSCI on Arm, FDT syscon on RISC-V and
+LoongArch, the PIIX4 PM and FPGA reset on Malta, the e500 GPIO and GUTS on
+ppc), so power-off and reboot work on all ten. The OS adds seatd, devd,
+sessiond, logd rotation, netd under PID1 and the power gates, and admits
+each profile's backend names. Exit evidence:
+- GitHub CI: kernel pull-request run 39/39 after merging linux-desktop-abi
+  and restacking; OS pull-request run 8/8 against kernel main at 91 after
+  merging OS main (no conflicts);
+- locally: x86_64 build and `xmake test` 2/2, the platform power and terminal
+  power export models, SDK contract tests with the paired OS consumer at 91,
+  and the OS seat broker, devd, session and console receipt tool tests.
+The OS guest power-action and log-rotation gates were not re-run on the
+merged trees. Next: ext4 names and sockets (PR #38, ABI 92), then the seat0
+input queue (PR #37, ABI 93) with virtio-input (OS PR #33).
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

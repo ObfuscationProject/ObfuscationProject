@@ -387,6 +387,30 @@ hosted libstdc++ for musl programs on nine profiles (i386 waits for an
 Next: linux-desktop-abi (PR #32 with #39 merged in, restacked to ABI 90) with
 the compositor (OS PR #29 with #34 and #35 merged in).
 
+Merged 2026-12-19: Kernel `feat/linux-desktop-abi` (PR #32, WT3.2, with
+`feat/linux-desktop-abi-2`, PR #39, merged into it; module ABI 90 over
+shared-loader-support's 89, UAPI stays 0.17.0) with OS `feat/compositor`
+(OS PR #29, with `feat/compositor-2`, OS PR #34, and `feat/desktop-apps`,
+OS PR #35, merged into it); tag `sdk-abi90-uapi0.17` in both. The kernel
+gives Linux programs seat0 ioctls, epoll (level, edge, one-shot and nested),
+eventfd, timerfd, signalfd, flock, mremap, AF_UNIX path forms and resizable
+memfds with private snapshot maps, and 128 VM areas (over shared-loader's
+64). The OS runs a Wayland compositor on seat0 (libwayland, pixman, XKB,
+damage, cursor, popups, subsurfaces and server-side decorations) and the
+desktop applications (okgui on FreeType and HarfBuzz: terminal, editor,
+Files, Logs and Settings) in the 朱印夜墨 look. Merging OS main renumbered
+the desktop decisions to 0006-0010 after the package format's 0005. Exit
+evidence:
+- GitHub CI: kernel pull-request run 39/39 after merging shared-loader-support
+  and restacking (the max_memory_areas and private-memfd mmap conflicts
+  resolved to 128 areas and `shared && shared_file` page flags with the
+  Linux executable rule); OS pull-request run 8/8 against kernel main at 90;
+- locally: x86_64 build and `xmake test` 2/2, hosted Linux desktop, native VM
+  and dynamic-exec models, SDK contract tests with the paired OS consumer at
+  90, and the OS port, desktop, compositor and package tool tests.
+The guest compositor and desktop gates were not re-run on the merged trees.
+Next: platform power (PR #35, ABI 91) with the services (OS PR #30).
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

@@ -456,6 +456,15 @@ The OS input-burst and desktop guest gates were not re-run on the merged
 trees. All open kernel and OS PRs of this round are merged; module ABI 94 is
 reserved for `feat/gpu-k1`.
 
+Merged 2026-12-19: Kernel `build/systoolchain-0.1.1` (PR #40) and OS
+`build/systoolchain-0.1.1` (PR #36) require `systoolchain 0.1.1` (released
+2026-12-19: QEMU 10.2.0 adds OpenGL, virglrenderer 1.3.0 and Venus as
+loadable modules; GCC and Binutils unchanged) and cache it under a new CI
+key. ObfuscationRepo 9428d1a added the 0.1.1 recipe. Module ABI stays 93.
+Validation: kernel pull-request run 39/39 and OS 8/8; locally the kernel
+x86_64 build and `xmake test` 2/2 with the package installed from the
+published release assets.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

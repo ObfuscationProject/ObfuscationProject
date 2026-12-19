@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-19T05:25:02+00:00",
+ "generated": "2026-12-19T09:00:13+00:00",
  "heads": {
-  "ObfuscationOS": "08d39dde5c39",
-  "ObfuscationKernel": "1e627ccafd27",
+  "ObfuscationOS": "d5cf335bb04f",
+  "ObfuscationKernel": "24b97f1f999b",
   "SysToolchain": "0fa8b47660e8",
-  "ObfuscationProject": "e201bb68ccd7",
-  "ObfuscationEvidence": "c459d2ac65d7"
+  "ObfuscationProject": "485b2b77d2b4",
+  "ObfuscationEvidence": "0905144427bb"
  },
  "checks_run": true,
  "modules": [
@@ -238,8 +238,8 @@
    "check_results": [
     {
      "command": "python3 -B -m unittest tests.tools.test_musl_shell_runner tests.tools.test_rootfs_profiles",
-     "ok": true,
-     "detail": "OK"
+     "ok": false,
+     "detail": "FAILED (errors=2)"
     }
    ]
   },
@@ -484,7 +484,7 @@
     {
      "command": "python3 -B scripts/check_runtime_split.py",
      "ok": true,
-     "detail": "src/user/runtime/display.cpp: 466 lines"
+     "detail": "src/user/runtime/desktop.cpp: 427 lines"
     }
    ]
   },

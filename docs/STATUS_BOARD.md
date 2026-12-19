@@ -1,6 +1,6 @@
 # ObfuscationProject module board
 
-Generated 2026-12-19T05:25:02+00:00 from ObfuscationOS@08d39dde5c39, ObfuscationKernel@1e627ccafd27, SysToolchain@0fa8b47660e8, ObfuscationProject@e201bb68ccd7, ObfuscationEvidence@c459d2ac65d7.
+Generated 2026-12-19T09:00:13+00:00 from ObfuscationOS@d5cf335bb04f, ObfuscationKernel@24b97f1f999b, SysToolchain@0fa8b47660e8, ObfuscationProject@485b2b77d2b4, ObfuscationEvidence@0905144427bb.
 
 State is the declared judgement from the plans; presence counts declared paths found on main; checks are hosted commands (run).
 
@@ -33,7 +33,7 @@ State is the declared judgement from the plans; presence counts declared paths f
 | --- | --- | --- | --- | --- | --- | --- |
 | musl 1.2.5 静态 + 共享 + ld.so | 升级 | 有界 | 4/4 | 1/1 pass | feat/musl-primary | 主 libc；静态版经 xmake port-build 在 10 个 profile 上运行 BusyBox；共享 libc、ld.so、TLS、dlopen、pthread 取消待 feat/shared-musl-loader |
 | libstdc++ (hosted) · FreeType · HarfBuzz | 新增 | 计划 | — | — | feat/shared-musl-loader | 应用与工具包依赖；UTF-8 / CJK |
-| POSIX sh + BusyBox | 新增 | 有界 | 4/4 | 1/1 pass | feat/musl-primary | BusyBox 1.37.0 作为 /bin（决策 0004）；8 个 profile 通过 sh 验收与测试子集，mips/mips64 受内核信号恢复限制；作业控制待 WT2.2 |
+| POSIX sh + BusyBox | 新增 | 有界 | 4/4 | 0/1 pass | feat/musl-primary | BusyBox 1.37.0 作为 /bin（决策 0004）；8 个 profile 通过 sh 验收与测试子集，mips/mips64 受内核信号恢复限制；作业控制待 WT2.2 |
 | okcrt | 收缩 | 原生 | 2/2 | — | docs/decisions/0001 | 仅 init 引导与救援工具 |
 
 ## OS 内核态模块 · 真正可加载 · ABI N

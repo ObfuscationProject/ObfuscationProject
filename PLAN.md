@@ -465,6 +465,21 @@ Validation: kernel pull-request run 39/39 and OS 8/8; locally the kernel
 x86_64 build and `xmake test` 2/2 with the package installed from the
 published release assets.
 
+Merged 2026-12-19: Kernel `feat/gpu-k1` (PR #41, GPU plan stage K1, module
+ABI 94 over 93) and OS `feat/gpu-k1-sdk` (PR #37, requires 94). Native
+modules get the kernel heap, page runs, identity-domain DMA with per-profile
+cache maintenance, kernel mappings (`vmap`/`ioremap` with write-combining:
+a 4 KiB window with shootdown on x86_64, aarch64 and ppc; direct aliases on
+the other seven), blocking kernel contexts (tasks, wait queues, mutexes,
+completions, timers, `msleep`, work queues, RCU) and the module-to-module
+import contract (`OK_MODULE_REQUIRES`). User copies (row 13) move to K2.
+Validation: kernel pull-request run 84/84 and OS 8/8 (after a full rerun
+against kernel main at 94); locally all ten profiles 80/80 build steps,
+40/40 module markers, SMP 6/6, hosted models 28/28, hosted suite 184/0, SDK
+contracts 16/16, OS x86_64 acceptance with 6 driver modules (receipts
+ObfuscationKernel@837806e). Local lanes used SysToolchain 0.1.0 trees; CI
+used 0.1.1.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

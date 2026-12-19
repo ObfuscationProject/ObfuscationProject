@@ -354,6 +354,39 @@ Receipts: ObfuscationEvidence
 `receipts/ObfuscationKernel@{1917bd6,bfea246,50352c7,3219b9a,30783ff,b72734c}/feat/display-input-uapi/`
 and `receipts/ObfuscationOS@{dcbf1f0,ad35175,b6a3e82,0e15f3f,3a12ed6}/feat/display-input-drivers/`.
 
+Merged 2026-12-19: Kernel fixes `fix/halt-after-udp` (PR #29),
+`fix/scheduler-processes-lock` (PR #30), `fix/module-load-credentials`
+(PR #33), `fix/durable-persistent-sync` (PR #34) and `feat/ext4-latch-cause`
+(PR #36), none of which moves the module ABI: idle UDP sockets no longer
+refuse a halt, lock-free VM calls find their own process without scanning the
+task table (the ppc and mips64 assertion), `load_module` requires an
+administrative caller, persistent sync works on the durable ext4 writer (so
+logd starts on the journalled root), and the first ext4 latch prints its
+cause once as `OK_EXT4_LATCH`. OS fixes `fix/smp-stress-eio` (OS PR #24, with
+`fix/virtio-host-stall`, OS PR #32, merged into it: a 120 s host-stall
+deadline for virtio block, RNG and net TX), `fix/shutdown-stop-nic` (OS PR
+#25, shutdown stops a started network card), `feat/ext4-latch-cause` (OS PR
+#31, the SMP stress runner names the latch) and `feat/packages-installer`
+(OS PR #28, WT3.4: OKPKG packages, a signed repository, guest `pkg`, the
+recovery image and guest `mke2fs`). Then Kernel `feat/shared-loader-support`
+(PR #31, WT3.1, module ABI 89 over display-input's 88, UAPI stays 0.17.0)
+with OS `feat/shared-musl-loader` (OS PR #26, with `feat/hosted-libstdcxx`,
+OS PR #27, merged into it); tag `sdk-abi89-uapi0.17` in both. The kernel
+admits PT_INTERP images on ten profiles, maps Linux pages read+execute
+(never write+execute), accepts private mappings past EOF and holds 64 VM
+areas; the OS stages musl's `ld.so` with `--shared_musl_build` and builds
+hosted libstdc++ for musl programs on nine profiles (i386 waits for an
+`i386-linux-musl` compiler). Exit evidence:
+- GitHub CI: kernel pull-request runs 39/39 on every kernel PR (the
+  shared-loader branch again after merging main's five fixes), OS
+  pull-request runs 8/8 (the shared-musl branch after merging OS main, whose
+  staging and xmake conflicts with packages resolve as unions; hosted
+  libstdc++ re-run once kernel main reached 89);
+- locally the OS staging, package, shared-musl, libstdc++ and SDK tool tests
+  on the merged tree.
+Next: linux-desktop-abi (PR #32 with #39 merged in, restacked to ABI 90) with
+the compositor (OS PR #29 with #34 and #35 merged in).
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

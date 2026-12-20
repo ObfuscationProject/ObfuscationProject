@@ -495,6 +495,21 @@ seat0 gate at `-smp 4` (receipts ObfuscationKernel@79b992b). The compositor
 gate's `runtime-dir errno=12` failure predates K2. Row 15 and the module files
 gate follow in kernel PR #43 / OS PR #39 at module ABI 96.
 
+Merged 2026-12-20: Kernel `feat/gpu-k2-mmap` (PR #43, module ABI 96 over 95)
+and OS `feat/gpu-k2-gate` (PR #39, requires 96, plus the module files gate).
+Native modules can back user mappings of their files (`MAP_SHARED`, a fault
+callback run with no lock held, zapping without the `mm` lock, fork/munmap/exit
+teardown) on all ten profiles, and module files gain positioned and vector
+I/O, `lseek` and anon_inode-style `fstat`. The OS gate boots a fixture driver
+and drives native and musl probes through open, ioctl with user copies,
+blocking reads, poll/epoll, `SCM_RIGHTS`, mmap with evict and refault, and
+threads. Validation: kernel pull-request run 86/86 and OS 8/8 (after a full
+rerun against kernel main at 96); locally all ten profiles 80/80 build steps,
+SMP 6/6, hosted models 29/29, hosted suite 185/0, SDK contracts 16/16, the
+module files gate on all ten profiles and x86_64 `-smp 4` 8/8 (receipts
+ObfuscationKernel@d35bcca). Signal interruption of module waits follows in
+kernel PR #44 / OS PR #40.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

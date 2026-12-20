@@ -480,6 +480,21 @@ contracts 16/16, OS x86_64 acceptance with 6 driver modules (receipts
 ObfuscationKernel@837806e). Local lanes used SysToolchain 0.1.0 trees; CI
 used 0.1.1.
 
+Merged 2026-12-20: Kernel `feat/gpu-k2` (PR #42, GPU plan stage K2 first
+part, module ABI 95 over 94, public UAPI 0.18.0) and OS `feat/gpu-k2` (PR #38,
+requires 95 and UAPI 0.18.0). `/dev/displayN` moves off the DRM major to
+240:N (display UAPI 2); major 226 is reserved for module character devices.
+Native modules get character devices with open/ioctl/read/write/poll under
+both personalities and off the big kernel lock, user copies on the calling
+process, anonymous files that behave as ordinary open descriptions, and the
+sysfs device records libdrm reads. Validation: kernel pull-request run 86/86
+and OS 8/8 (after a stale UAPI 0.17 test pin was fixed, bdbdf5b); locally all
+ten profiles 80/80 build steps, 50/50 module markers, SMP 6/6, hosted models
+29/29, hosted suite 185/0, SDK contracts 16/16, OS x86_64 acceptance and the
+seat0 gate at `-smp 4` (receipts ObfuscationKernel@79b992b). The compositor
+gate's `runtime-dir errno=12` failure predates K2. Row 15 and the module files
+gate follow in kernel PR #43 / OS PR #39 at module ABI 96.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

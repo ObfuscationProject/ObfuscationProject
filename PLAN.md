@@ -510,6 +510,19 @@ module files gate on all ten profiles and x86_64 `-smp 4` 8/8 (receipts
 ObfuscationKernel@d35bcca). Signal interruption of module waits follows in
 kernel PR #44 / OS PR #40.
 
+Merged 2026-12-21: Kernel `feat/gpu-k2-signals` (PR #44) and OS
+`feat/gpu-k2-signals` (PR #40), still module ABI 96 and UAPI 0.18.0. Signals
+now interrupt a native module's interruptible waits inside file calls; a
+module's `-ERESTARTSYS` restarts the call under `SA_RESTART` or fails it with
+`EINTR`, and parked module reads are interruptible. The module files gate
+gains `--require-signals`. Kernel code is not preempted, so an in-place wait is
+interruptible only with a second CPU. Validation: kernel pull-request run
+86/86 and OS 8/8 (full rerun against kernel main); locally all ten profiles
+80/80 build steps, SMP 6/6, hosted models 29/29, hosted suite 185/0, SDK
+contracts 16/16, the gate with signals on all ten profiles and x86_64
+`-smp 4` 6/6 (receipts ObfuscationKernel@9e4bf91). This completes GPU plan
+stage K2.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

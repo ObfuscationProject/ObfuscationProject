@@ -30,7 +30,7 @@
     "ObfuscationEvidence": {
       "url": "https://github.com/ObfuscationProject/ObfuscationEvidence.git",
       "branch": "main",
-      "commit": "ce22bfb1a58fd5301f6adced199208a95810d269"
+      "commit": "73025738eb3830695b2f601079b53522d4bec0cd"
     }
   }
 }

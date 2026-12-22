@@ -523,6 +523,22 @@ contracts 16/16, the gate with signals on all ten profiles and x86_64
 `-smp 4` 6/6 (receipts ObfuscationKernel@9e4bf91). This completes GPU plan
 stage K2.
 
+Merged 2026-12-22: Kernel `feat/desktop-session` (PR #45, module ABI 97 over
+96, UAPI 0.19.0) and OS `feat/desktop-session` (PR #41). The machine starts
+into a graphical login and a user-space desktop: `seatd`, `sessiond`, the
+compositor and the greeter under their own accounts, first-account setup, lock
+and log-out, launcher and task list, terminal, files, editor, logs, task
+manager and settings, clipboard, Chinese input, absolute pointers, and network,
+time and log services. The kernel gains the larger descriptor, pipe, UNIX and
+RAM namespace tables, time-fair scheduling, ext4 commits that reads do not
+trigger, driver BARs outside RAM and the PC and Malta clocks. Validation:
+kernel pull-request run 86/86; OS 11/11 against kernel main; locally the
+workflow gate from power on to a second boot on all ten profiles, eleven lane
+gates on x86_64 and ppc, hosted suites with ASan and UBSan, and 1608 tool tests.
+The first CI runs found timing faults in the hosted desktop tests only; the
+fixes are in the PR. Not run: real hardware, and the desktop on more than one
+CPU. Follow-ups are on `fix/ds-followups-2` (module ABI 98).
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

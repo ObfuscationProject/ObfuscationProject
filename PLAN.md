@@ -539,6 +539,19 @@ The first CI runs found timing faults in the hosted desktop tests only; the
 fixes are in the PR. Not run: real hardware, and the desktop on more than one
 CPU. Follow-ups are on `fix/ds-followups-2` (module ABI 98).
 
+Merged 2026-12-23: Kernel `fix/ds-followups-2` (PR #46, module ABI 98 over
+97, UAPI 0.19.0) and OS `fix/ds-followups-2` (PR #42). A UNIX connect waits for
+a place in the listen queue and accept for a connection, so libwayland loses its
+own wait; the PC profiles have a second PCI driver window for when the first is
+covered by another device; the one-shot tick of ppc and MIPS is armed without
+losing its expiry when the host stalls; and a session's end leaves its leader
+the time to exit. Validation: kernel pull-request run 86/86, OS 11/11 against
+kernel main on both triggers; locally the workflow gate on all ten profiles, the
+UNIX waiting gate on ten profiles and with four CPUs on three, eleven lane gates
+on x86_64 and the tool tests. One CI run failed in the workflow gate itself,
+which compared a report and a picture of two different frames; the fix is in the
+PR. Not run: real hardware, and the desktop on more than one CPU.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

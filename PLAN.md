@@ -552,6 +552,17 @@ on x86_64 and the tool tests. One CI run failed in the workflow gate itself,
 which compared a report and a picture of two different frames; the fix is in the
 PR. Not run: real hardware, and the desktop on more than one CPU.
 
+Merged 2026-12-23: `style/pace-format` in Kernel (PR #47) and OS (PR #43), with
+no change of module ABI or UAPI. All C and C++ sources follow the PACE
+clang-format style; `scripts/format.py` formats with a pinned clang-format and
+CI refuses unformatted sources. `.git-blame-ignore-revs` names the two reformat
+commits, so blame skips them. The same PRs repair three kernel cross-profile
+tests and one lookup in the desktop workflow gate. Validation: kernel
+pull-request run 86/86, OS 24/24; locally kernel tests and the workflow gate on
+ten profiles. The OS main run before this merge failed on arm32 in the workflow
+gate: it missed a report that followed a console prompt on the same row. The fix
+is on `feat/native-windows`.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

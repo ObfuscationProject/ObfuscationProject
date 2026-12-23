@@ -563,6 +563,20 @@ ten profiles. The OS main run before this merge failed on arm32 in the workflow
 gate: it missed a report that followed a console prompt on the same row. The fix
 is on `feat/native-windows`.
 
+Merged 2026-12-23: `feat/native-windows` in Kernel (PR #48, module ABI 99, UAPI
+0.20.0) and OS (PR #44), the first step of our own window protocol
+(`docs/plans/NATIVE_WINDOWS.md` in OS, decision 0011). The kernel keeps desktops,
+windows and their buffers and serves them through `/dev/windows`; composition
+stays in user space, and Wayland and X11 remain as a bridge for foreign programs.
+No program uses the service yet. The PRs also give `EAFNOSUPPORT` its own number
+in the Linux personality again and make the guest gates see a report that follows
+a console prompt. Validation: kernel pull-request run 86/86 and its main run, OS
+24/24; locally kernel tests and the window probe on ten profiles, with four CPUs
+on three, and the desktop workflow on x86_64 and aarch64. The first OS run
+failed on a test that still named UAPI 0.19.0; it is skipped without
+`OK_TEST_KERNEL_SDK`, so local runs must set it. Not run: real hardware, and the
+desktop on more than one CPU.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

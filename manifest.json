@@ -15,7 +15,7 @@
     "ObfuscationOS": {
       "url": "https://github.com/ObfuscationProject/ObfuscationOS.git",
       "branch": "main",
-      "commit": "fcab451edb488c4f172d49c941462992b7c50833"
+      "commit": "1e0b4633306a2eba1a68cc6a6d66711cff0d3403"
     },
     "SysToolchain": {
       "url": "https://github.com/ObfuscationProject/SysToolchain.git",

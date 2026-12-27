@@ -636,6 +636,9 @@ mode, and each package started by its own script in 1024x768. loongarch64 and pp
 were checked without a window. Not tested: macOS, Windows, more than one
 processor, real computers. The release notes list the known limits.
 
+Merged 2026-12-27: the OS tests no longer print the caller's whole environment
+into their logs (OS#53, tests only). ABI and UAPI are unchanged.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

@@ -577,6 +577,26 @@ failed on a test that still named UAPI 0.19.0; it is skipped without
 `OK_TEST_KERNEL_SDK`, so local runs must set it. Not run: real hardware, and the
 desktop on more than one CPU.
 
+Merged 2026-12-27: the first alpha's sources, module ABI 100 and UAPI 0.20.0,
+tag `sdk-abi100-uapi0.20` in both components.
+
+- Kernel PR #49 (`fix/linux-write-and-net`): whole file requests, process
+  limits, a stack that grows, page tables allocated in place. PR #50
+  (`fix/stale-wait-prune`): a write that waited never starts again from its
+  first byte. PR #51 (`feat/alpha-release`): an SDK in release mode, without
+  paths of the build machine. PR #53 (`fix/malta-clock`): the MIPS clock rate is
+  checked against the board's own seconds.
+- OS PR #45 (ABI 100), PR #46 (`feat/alpha-release`: product image, packages,
+  `docs/RELEASES.md`), PR #47 (`fix/alpha-audit`: notices and no build paths in
+  packages), PR #49 (`fix/release-zip-check`: compressed bytes are not read as
+  paths).
+
+Validation: every merged pull request had a green run on its head commit. The
+release images of all ten profiles passed the desktop workflow with a second
+boot in QEMU 10.2.0 at kernel d2c3442b and OS aafa52b. Not run: real hardware,
+the desktop on more than one CPU, and a clock check on loongarch64 and ppc,
+where these sources read no board clock. Nothing is published yet.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

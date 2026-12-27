@@ -627,6 +627,15 @@ Validation: both pull requests had a green run on their head commit, and the
 merged tree is the tree tested for PR #52. Not run: the same two tests that the
 entry above names.
 
+Released 2026-12-27: ObfuscationOS `v0.1.0-alpha.1`, a pre-release with one zip for
+each of the ten architectures, the sources and `SHA256SUMS`, built from kernel
+d2c3442b and OS f0884f8 (module ABI 100, UAPI 0.20.0).
+
+Validation: the whole desktop workflow passed on all ten architectures in release
+mode, and each package started by its own script in 1024x768. loongarch64 and ppc
+were checked without a window. Not tested: macOS, Windows, more than one
+processor, real computers. The release notes list the known limits.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

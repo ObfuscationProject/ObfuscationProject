@@ -614,6 +614,19 @@ merged OS tree the window gate and the Wayland desktop's compositor, programs an
 workflow passed on x86_64 and the window gate on arm32. Not run: `scripts/test_usb_hotplug_guest.py`
 on the merged tree, and the window gate on i386 and mips after the last merge.
 
+Merged 2026-12-27: the start size of the screen and faster drawing. The kernel, the
+module ABI (102) and UAPI (0.22.0) are unchanged. The first alpha has the first
+of the two, not the second.
+
+- OS PR #51 (`fix/gpu-window-size`): the display driver starts in 1024x768 when
+  the host's window reports the 640x480 it opened with.
+- OS PR #52 (`feat/desktop-next`): the Wayland desktop repaints only what changed
+  and keeps up with input.
+
+Validation: both pull requests had a green run on their head commit, and the
+merged tree is the tree tested for PR #52. Not run: the same two tests that the
+entry above names.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

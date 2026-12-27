@@ -597,6 +597,22 @@ boot in QEMU 10.2.0 at kernel d2c3442b and OS aafa52b. Not run: real hardware,
 the desktop on more than one CPU, and a clock check on loongarch64 and ppc,
 where these sources read no board clock. Nothing is published yet.
 
+Merged 2026-12-27: native windows in the kernel and USB hotplug, module ABI 102
+and UAPI 0.22.0, tag `sdk-abi102-uapi0.22` in both components. These are not in
+the first alpha.
+
+- Kernel PR #52 (`feat/window-compositor`): the window service with its rules for
+  input, grabs, focus and rights. PR #54 (`fix/window-lost-drag`): a drag ends
+  when the device that began it is lost.
+- OS PR #48 (USB hotplug), PR #50 (`feat/window-compositor`): the compositor
+  draws native windows and the desktop's own programs use them; Wayland stays
+  for third-party programs.
+
+Validation: every merged pull request had a green run on its head commit. On the
+merged OS tree the window gate, compositor, programs and desktop workflow passed
+on x86_64 and the window gate on arm32. Not run: `scripts/test_usb_hotplug_guest.py`
+on the merged tree, and the window gate on i386 and mips after the last merge.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

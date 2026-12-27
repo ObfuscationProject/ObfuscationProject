@@ -604,13 +604,14 @@ the first alpha.
 - Kernel PR #52 (`feat/window-compositor`): the window service with its rules for
   input, grabs, focus and rights. PR #54 (`fix/window-lost-drag`): a drag ends
   when the device that began it is lost.
-- OS PR #48 (USB hotplug), PR #50 (`feat/window-compositor`): the compositor
-  draws native windows and the desktop's own programs use them; Wayland stays
-  for third-party programs.
+- OS PR #48 (USB hotplug), PR #50 (`feat/window-compositor`):
+  `/bin/window-compositor` puts the kernel's windows on the screen. No image
+  starts it yet: the desktop and its programs still use the Wayland compositor
+  until steps 4 and 5 of the OS plan `docs/plans/NATIVE_WINDOWS.md`.
 
 Validation: every merged pull request had a green run on its head commit. On the
-merged OS tree the window gate, compositor, programs and desktop workflow passed
-on x86_64 and the window gate on arm32. Not run: `scripts/test_usb_hotplug_guest.py`
+merged OS tree the window gate and the Wayland desktop's compositor, programs and
+workflow passed on x86_64 and the window gate on arm32. Not run: `scripts/test_usb_hotplug_guest.py`
 on the merged tree, and the window gate on i386 and mips after the last merge.
 
 ## P2: platform and protocols

@@ -639,6 +639,25 @@ processor, real computers. The release notes list the known limits.
 Merged 2026-12-27: the OS tests no longer print the caller's whole environment
 into their logs (OS#53, tests only). ABI and UAPI are unchanged.
 
+Merged 2026-12-28: the kernel and the system for alpha 2, module ABI 103 and
+UAPI 0.23.0, tag `sdk-abi103-uapi0.23` in both components.
+
+- Kernel PR #55 (`feat/next-batch`): window interface version 3 with recovery,
+  process jobs, 1,024 processes, descriptors without a limit in poll and epoll,
+  lookups under RCU, journal checkpoints as deferred work, `/dev/audio0`, a text
+  field bound to a PTY's reader, IPv4 loopback and larger TCP windows. CI has eleven
+  hosted shards: eight no longer ended within their hour.
+- OS PR #54 (`feat/os-next`): an ordinary daily account at the first start,
+  sessions as process jobs, questions before unsaved work is lost, services that
+  sleep, virtio sound, signed packages, and native windows in `lib/gui`, the
+  shell and the input method. The default desktop is still Wayland.
+
+Validation: both pull requests had a green run on their head commit. The desktop
+workflow with a second boot passed in QEMU on all ten profiles, and again on x86_64 and
+ppc after the last changes. Playback in a guest matched its reference sample by
+sample on all ten, and the eight USB hotplug cases passed on x86_64. Not run:
+real hardware.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

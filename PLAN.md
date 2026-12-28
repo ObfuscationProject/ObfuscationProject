@@ -658,6 +658,22 @@ ppc after the last changes. Playback in a guest matched its reference sample by
 sample on all ten, and the eight USB hotplug cases passed on x86_64. Not run:
 real hardware.
 
+Merged 2026-12-28: the desktop runs on the project's own windows, OS PR #55
+(`feat/native-default`), module ABI and UAPI unchanged.
+
+- `sessiond` is the kernel's one window manager. The shell, the input method and the
+  user's programs are members of the session's job; a shell or engine that dies comes
+  back and the windows stay. An image has exactly one window backend; Wayland stays
+  as a build choice for third-party programs with its own CI job, `desktop-guest`,
+  beside the new `desktop-native`.
+- `pkg` answers in sentences and gives records with `--records`. The package manager's
+  and the installer's guest gates run in CI on x86_64.
+
+Validation: a green run on the head commit, and the desktop workflow on native windows
+on all ten profiles in QEMU. Not run: real hardware; one tool test module
+(`test_native_pipe_inherited_bounds`) only crashed on the development host, whose
+processor flips address bits, and passed in CI.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

@@ -705,6 +705,24 @@ image on all ten profiles; the tool tests against an ABI 104 debug SDK. CPython'
 tests were run in parts on x86_64 only. What failed there led to kernel PR #57 (module
 ABI 105). Not run: real hardware.
 
+Merged 2026-12-28: room for larger programs, kernel PR #57 (`feat/descriptor-limit`),
+module ABI 105 and UAPI 0.23.0.
+
+- A process has up to 1024 descriptors and 4096 memory areas; both take pages as they
+  are used.
+- RAM filesystems hold files of any size that memory allows, up to 4096 nodes, and
+  directories without a limit of their own. The rescue shell's `cp` and `mv` work on
+  whole files.
+- Threads have names through `prctl`, and `fstat` answers for sockets, epoll, eventfd,
+  timerfd and signalfd.
+- The futex bucket model yields while its threads wait. It had passed the hosted
+  suite's one hour limit on a slow CI runner.
+
+Validation: a green run on the head commit; the debug kernel's own tests in QEMU and
+the Python package gate (42 checks) with the release image on all ten profiles. Not
+run: `ext4_mounted_lifetime_tests.cpp`, which no script builds; a test for a fork that
+races with changes of the memory map; real hardware.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

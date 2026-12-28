@@ -690,6 +690,21 @@ the release SDK on all ten profiles; CPython 3.15.3 as a package with 37 checks 
 QEMU on all ten profiles. `test_ext4_bounds` failed once in CI in its build step and
 passed in the next run; its cause is unknown. Not run: real hardware.
 
+Merged 2026-12-28: Python as a package, OS PR #56 (`feat/python-port`), the OS side of
+module ABI 104. The manifest pins both repositories at ABI 104 again.
+
+- `pkg install python` gives unpatched CPython 3.15.3 with every extension module built
+  in and the library as one ZIP. It is not part of the image. `docs/PYTHON.md` of the OS
+  lists what is missing, such as `ssl`, `sqlite3`, `ctypes` and `pip`.
+- `tools/build_python.py` builds it for all ten profiles from two pinned archives.
+- `scripts/test_python_package.py` installs it from a signed repository in a guest, runs
+  37 checks, cuts the power, verifies and removes it. CI runs it on x86_64.
+
+Validation: a green run on the head commit; the package gate in QEMU with the release
+image on all ten profiles; the tool tests against an ABI 104 debug SDK. CPython's own
+tests were run in parts on x86_64 only. What failed there led to kernel PR #57 (module
+ABI 105). Not run: real hardware.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

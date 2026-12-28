@@ -674,6 +674,22 @@ on all ten profiles in QEMU. Not run: real hardware; one tool test module
 (`test_native_pipe_inherited_bounds`) only crashed on the development host, whose
 processor flips address bits, and passed in CI.
 
+Merged 2026-12-28: Linux gaps that Python needs, kernel PR #56
+(`fix/linux-fionbio`), module ABI 104 and UAPI 0.23.0.
+
+- A process has up to 32 threads. The first eight are in the process block, the
+  others come in banks of eight. The system has 512 pipes and 512 Unix endpoints,
+  and a pipe takes its first page when its slot is first used.
+- UDP and Unix `sendmsg` and `recvmsg` with several vectors, supplementary groups,
+  `waitid` on every profile, `sendfile`, `sendfile64` and `copy_file_range` between
+  regular files, and the errors Linux gives for names with a trailing slash.
+- A failed hosted test keeps its nested logs in CI.
+
+Validation: a green run on the head commit; the debug kernel's own tests in QEMU and
+the release SDK on all ten profiles; CPython 3.15.3 as a package with 37 checks in
+QEMU on all ten profiles. `test_ext4_bounds` failed once in CI in its build step and
+passed in the next run; its cause is unknown. Not run: real hardware.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

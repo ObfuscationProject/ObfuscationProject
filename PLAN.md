@@ -647,8 +647,9 @@ UAPI 0.23.0, tag `sdk-abi103-uapi0.23` in both components.
   lookups under RCU, journal checkpoints as deferred work, `/dev/audio0`, a text
   field bound to a PTY's reader, IPv4 loopback and larger TCP windows. CI has eleven
   hosted shards: eight no longer ended within their hour.
-- OS PR #54 (`feat/os-next`): an ordinary daily account at the first start,
-  sessions as process jobs, questions before unsaved work is lost, services that
+- OS PR #54 (`feat/os-next`): the first start derives its password once and opens the
+  desktop directly (the first account is still the administrator; an earlier version of
+  this entry wrongly named an ordinary account), sessions as process jobs, questions before unsaved work is lost, services that
   sleep, virtio sound, signed packages, and native windows in `lib/gui`, the
   shell and the input method. The default desktop is still Wayland.
 

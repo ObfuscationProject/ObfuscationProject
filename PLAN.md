@@ -723,6 +723,23 @@ the Python package gate (42 checks) with the release image on all ten profiles. 
 run: `ext4_mounted_lifetime_tests.cpp`, which no script builds; a test for a fork that
 races with changes of the memory map; real hardware.
 
+Merged 2026-12-28: the OS side of module ABI 105, OS PR #57 (`feat/abi105`). The
+manifest pins both repositories at ABI 105 again.
+
+- The OS requires module ABI 105, and the Python package gate has 42 checks: many
+  descriptors and memory areas, thread names, `fstat` of every kind of descriptor, and
+  large files, 700 names and a program on the memory filesystem.
+- `posix-check` runs its private file mapping check on the RAM root too.
+- The window gate expects the window service's bound of 64 connections per process,
+  which a process now reaches before it runs out of descriptors.
+
+Validation: a green run on the head commit; the Python package gate with the release
+image, and the debug image's own checks on the RAM root and on ext4, in QEMU on all
+ten profiles; the Wayland compositor, window, application and desktop workflow gates
+on x86_64 and arm32; the product image with native windows and a package installation
+on x86_64. Not run: the desktop workflow with ABI 105 on the other profiles; real
+hardware.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

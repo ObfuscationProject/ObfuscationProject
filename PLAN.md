@@ -649,9 +649,9 @@ UAPI 0.23.0, tag `sdk-abi103-uapi0.23` in both components.
   hosted shards: eight no longer ended within their hour.
 - OS PR #54 (`feat/os-next`): the first start derives its password once and opens the
   desktop directly (the first account is still the administrator; an earlier version of
-  this entry wrongly named an ordinary account), sessions as process jobs, questions before unsaved work is lost, services that
-  sleep, virtio sound, signed packages, and native windows in `lib/gui`, the
-  shell and the input method. The default desktop is still Wayland.
+  this entry wrongly named an ordinary account), sessions as process jobs, questions
+  before unsaved work is lost, services that sleep, virtio sound, signed packages, and
+  native windows in `lib/gui`, the shell and the input method. The default desktop is still Wayland.
 
 Validation: both pull requests had a green run on their head commit. The desktop
 workflow with a second boot passed in QEMU on all ten profiles, and again on x86_64 and
@@ -737,9 +737,9 @@ manifest pins both repositories at ABI 105 again.
 Validation: a green run on the head commit; the Python package gate with the release
 image, and the debug image's own checks on the RAM root and on ext4, in QEMU on all
 ten profiles; the Wayland compositor, window, application and desktop workflow gates
-on x86_64 and arm32; the product image with native windows and a package installation
-on x86_64. Not run: the desktop workflow with ABI 105 on the other profiles; real
-hardware.
+on x86_64 and arm32; the desktop workflow on native windows with a second boot
+on all ten profiles (on x86_64 with the product image, and a package installation there).
+loongarch64 and ppc have no clock check. Not run: real hardware.
 
 ## P2: platform and protocols
 

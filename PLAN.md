@@ -795,6 +795,10 @@ qualification; per-feature and per-board worktrees.
   standard I/O and its Linux-style system calls. `docs/PERFORMANCE_VS_LINUX.md`
   in the kernel (in progress) gives the first numbers. A change needs all ten
   profiles, C++ (libstdc++) and the existing ports.
+- **Event queue.** Our own completion queue, `/dev/events`, beside epoll. The
+  design is written (Kernel branch `astra/event-queue-design`,
+  `docs/plans/EVENT_QUEUE.md`). The owner decided on 2026-12-29 to build it
+  after alpha 2. PACE is its first user, then the desktop and the services.
 - **Repositories.** After alpha 2, liblinux with the Linux drivers and the
   third-party packages get repositories of their own. The system's own
   programs stay in ObfuscationOS until the GUI library is stable.

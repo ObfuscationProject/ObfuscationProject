@@ -787,6 +787,18 @@ clock check. Not run: real hardware.
 M10 ext4 feature breadth, M11 physical reference machines, M12 release
 qualification; per-feature and per-board worktrees.
 
+## Later (ideas, no date)
+
+- **C library.** musl was chosen because it makes porting easy (OS decision
+  0001). Consider another libc, or our own, for better performance. First
+  measure where musl costs time: memory allocation, string functions, threads,
+  standard I/O and its Linux-style system calls. `docs/PERFORMANCE_VS_LINUX.md`
+  in the kernel (in progress) gives the first numbers. A change needs all ten
+  profiles, C++ (libstdc++) and the existing ports.
+- **Repositories.** After alpha 2, liblinux with the Linux drivers and the
+  third-party packages get repositories of their own. The system's own
+  programs stay in ObfuscationOS until the GUI library is stable.
+
 ## Dependency graph
 
 ```mermaid

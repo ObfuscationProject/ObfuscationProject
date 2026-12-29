@@ -741,6 +741,26 @@ on x86_64 and arm32; the desktop workflow on native windows with a second boot
 on all ten profiles (on x86_64 with the product image, and a package installation there).
 loongarch64 and ppc have no clock check. Not run: real hardware.
 
+Merged 2026-12-28: an ordinary first account and `admin`, OS PR #58
+(`feat/daily-account`), module ABI and UAPI unchanged.
+
+- The first start makes the administrator `root` and an ordinary account with the
+  chosen name, with one password, and opens the desktop of the ordinary one. The
+  language of that form becomes the system's.
+- `admin COMMAND` runs a command as the administrator after the password. The service
+  `admind` runs it in a process job, on a terminal that `admin` lends it; no file has a
+  set-id bit (`docs/ADMIN.md` of the OS).
+- `pkg` and Logs say what needs the administrator, and Settings shows the user's own
+  choice of language.
+
+Validation: a green run on the head commit. In QEMU: the native desktop workflow with
+a second boot on all ten profiles (mips and the x86_64 product image on the head
+commit, the others before the last change of Settings and `pkg`), a package
+installation through `admin`, the services gate, the desktop shell gate, and the
+Wayland gates on x86_64 and arm32. One local x86_64 Wayland workflow ended with a crash
+of QEMU on the development host; CI ran the same gate. loongarch64 and ppc have no
+clock check. Not run: real hardware.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

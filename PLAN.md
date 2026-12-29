@@ -761,6 +761,28 @@ Wayland gates on x86_64 and arm32. One local x86_64 Wayland workflow ended with 
 of QEMU on the development host; CI ran the same gate. loongarch64 and ppc have no
 clock check. Not run: real hardware.
 
+Merged 2026-12-29: the third kernel batch for alpha 2, kernel PR #58
+(`feat/kernel-batch-3`), module ABI 106 (tag `sdk-abi106-uapi0.23`), and the programs
+and services that use it, OS PR #59 (`feat/alpha2-batch-2`).
+
+- Kernel: descriptor directories, pidfd, execveat, timers and credentials for Linux
+  programs, named pipes, Unix datagrams, paths of 4095 bytes, RAM files that grow page
+  by page, and a benchmark against Linux 6.12.
+- Programs: calculator, picture viewer, screenshots, the graphical package manager and
+  a sound service. Vim is the editor of the image. An application SDK serves programs
+  outside the OS repository.
+- Desktop: find and replace, Save As, a lasting clipboard, files opened by content,
+  passwords changed from the desktop, crash reports, and the Wayland bridge on demand.
+
+Validation: a green run on both head commits; locally the whole desktop workflow on
+x86_64 with two boots each for the native and the Wayland backend. Not run: sound and
+store packages in guests, real hardware.
+
+Merged 2026-12-29, not pinned yet: the fourth kernel batch, kernel PR #59
+(`feat/kernel-batch-4`), module ABI 107 and UAPI 0.24.0 (tag `sdk-abi107-uapi0.24`),
+with short system call paths, memory on demand, larger TCP windows and inotify. It is
+pinned with the OS side of ABI 107.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

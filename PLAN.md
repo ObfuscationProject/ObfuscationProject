@@ -788,11 +788,24 @@ desktop, the picture viewer and the editor follow changes made by other programs
 are pinned together. Validation: a green run on the head commit. Next: kernel batch 5
 (module ABI 108) with its OS side.
 
-Merged 2026-12-30, not pinned yet: kernel batch 5, kernel PR #61
+Merged 2026-12-30: kernel batch 5, kernel PR #61
 (`feat/kernel-batch-5`), module ABI 108 and UAPI 0.24.0 (tag `sdk-abi108-uapi0.24`). The
 PC boot loader takes kernels of up to 32 MiB and reads only what they need. Validation:
 a green run on the head commit, the installer check on x86_64. It is pinned with the OS
 side of ABI 108 (`feat/desktop-3`).
+
+Merged 2026-12-30: three kernel changes after batch 5, without a new module ABI: PR #62
+(`feat/kernel-batch-6`: 21 more answers as on Linux), PR #63 (`feat/vector-limits`: vector
+lists of up to 1024 entries, as Linux takes them) and
+PR #64 (`fix/native-mips-sockets`: native Unix stream sockets on mips and mips64, and a
+timer interrupt that ppc could lose when the host was busy). The two faults of PR #64 were
+found by testing unpacked release archives.
+
+Merged 2026-12-30: the OS side of ABI 108, OS PR #61 (`feat/desktop-3`): programs, drivers,
+storage, network and packages of alpha 2, the package format OAP, Vim in the default image,
+the i386 image in CI. Pinned with the kernel above. Validation: a green run on the head
+commit; release archives unpacked, installed to and driven through the whole desktop
+workflow profile by profile (`feat/alpha-2`). Next: the release branch and alpha 2.
 
 ## P2: platform and protocols
 

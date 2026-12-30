@@ -817,6 +817,10 @@ Merged 2026-12-30: kernel PR #65 (`fix/bench-paths`). No tracked file names a de
 own directories any more, and CI checks it; the release tool had refused the source
 archive. No kernel code changes.
 
+Merged 2026-12-30: OS PR #63 (`fix/release-sums`). The checksum step of the release tool
+accepts a package that some profiles lack. The alpha 2 set was built from the commit
+before it, c6a6f255, and passes the repaired check; it waits for the word to publish.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

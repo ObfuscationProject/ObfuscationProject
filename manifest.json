@@ -2,20 +2,20 @@
   "schema": 1,
   "description": "Component pins validated together. Regenerate with scripts/sync.py --pin.",
   "sdk": {
-    "module_abi": 106,
-    "uapi": "0.23.0",
+    "module_abi": 107,
+    "uapi": "0.24.0",
     "manifest_schema": 1
   },
   "components": {
     "ObfuscationKernel": {
       "url": "https://github.com/ObfuscationProject/ObfuscationKernel.git",
       "branch": "main",
-      "commit": "f483846231a9213a1a33e6fcd3bbe8a077a2fde0"
+      "commit": "27e2259030f583d48107f32ca179ece232a62e32"
     },
     "ObfuscationOS": {
       "url": "https://github.com/ObfuscationProject/ObfuscationOS.git",
       "branch": "main",
-      "commit": "3060255b071fb3551ff87515c6fb8cb2a670f8cd"
+      "commit": "30f737ef56a0ceb91fd1001f74c0962011caa3e7"
     },
     "SysToolchain": {
       "url": "https://github.com/ObfuscationProject/SysToolchain.git",

@@ -778,10 +778,15 @@ Validation: a green run on both head commits; locally the whole desktop workflow
 x86_64 with two boots each for the native and the Wayland backend. Not run: sound and
 store packages in guests, real hardware.
 
-Merged 2026-12-29, not pinned yet: the fourth kernel batch, kernel PR #59
+Merged 2026-12-29: the fourth kernel batch, kernel PR #59
 (`feat/kernel-batch-4`), module ABI 107 and UAPI 0.24.0 (tag `sdk-abi107-uapi0.24`),
 with short system call paths, memory on demand, larger TCP windows and inotify. It is
 pinned with the OS side of ABI 107.
+
+Merged 2026-12-30: the OS side of ABI 107, OS PR #60 (`feat/alpha2-batch-3`). Files, the
+desktop, the picture viewer and the editor follow changes made by other programs. Both
+are pinned together. Validation: a green run on the head commit. Next: kernel batch 5
+(module ABI 108) with its OS side.
 
 ## P2: platform and protocols
 

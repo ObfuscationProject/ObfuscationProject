@@ -841,6 +841,10 @@ again without a login and match the tested set; the x86_64 archive starts and ke
 installed package over a reboot. The work that waited for this release is open now: the event
 queue, the repository split with the application SDK first, liblinux and the GPU driver.
 
+Merged 2026-12-30: kernel PR #68 (`feat/kernel-next`) and OS PR #65 (`feat/pmap`). Lines of
+`/proc/PID/maps` end as on Linux, hosted tests no longer share xmake's temporary directory,
+and BusyBox has `pmap`.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

@@ -835,6 +835,12 @@ Merged 2026-12-30: OS PR #64 (`feat/commands`). BusyBox gains `df`, `killall`, `
 `xz`, `ed`, `rev`, `ts`, `factor`, `dos2unix`, `nc` and `nslookup`; `less` stays a store
 package. A patch to its shell keeps the prompt after `bg`. None of these three is in alpha 2.
 
+Published 2026-12-30: ObfuscationOS v0.1.0-alpha.2, a prerelease on GitHub, from Kernel
+a51c2842 and OS c6a6f255: ten archives, the sources and SHA256SUMS. The files were downloaded
+again without a login and match the tested set; the x86_64 archive starts and keeps an
+installed package over a reboot. The work that waited for this release is open now: the event
+queue, the repository split with the application SDK first, liblinux and the GPU driver.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

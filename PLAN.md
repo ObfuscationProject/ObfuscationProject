@@ -788,6 +788,12 @@ desktop, the picture viewer and the editor follow changes made by other programs
 are pinned together. Validation: a green run on the head commit. Next: kernel batch 5
 (module ABI 108) with its OS side.
 
+Merged 2026-12-30, not pinned yet: kernel batch 5, kernel PR #61
+(`feat/kernel-batch-5`), module ABI 108 and UAPI 0.24.0 (tag `sdk-abi108-uapi0.24`). The
+PC boot loader takes kernels of up to 32 MiB and reads only what they need. Validation:
+a green run on the head commit, the installer check on x86_64. It is pinned with the OS
+side of ABI 108 (`feat/desktop-3`).
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

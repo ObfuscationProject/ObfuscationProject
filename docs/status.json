@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-30T06:35:23+00:00",
+ "generated": "2026-12-30T10:24:30+00:00",
  "heads": {
-  "ObfuscationOS": "30f737ef56a0",
-  "ObfuscationKernel": "e4bd7b1166ce",
+  "ObfuscationOS": "f044153c7ab6",
+  "ObfuscationKernel": "8690783dd6b4",
   "SysToolchain": "0fa8b47660e8",
-  "ObfuscationProject": "bd7e999e7acf",
+  "ObfuscationProject": "eca426cec886",
   "ObfuscationEvidence": "73025738eb38"
  },
  "checks_run": true,
@@ -85,9 +85,11 @@
     "tools/recovery_repo.py"
    ],
    "checks": [],
-   "present": 3,
+   "present": 2,
    "declared": 3,
-   "missing": [],
+   "missing": [
+    "lib/okpkg"
+   ],
    "check_results": []
   },
   {

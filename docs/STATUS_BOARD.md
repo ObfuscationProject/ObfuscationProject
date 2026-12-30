@@ -1,6 +1,6 @@
 # ObfuscationProject module board
 
-Generated 2026-12-30T06:35:23+00:00 from ObfuscationOS@30f737ef56a0, ObfuscationKernel@e4bd7b1166ce, SysToolchain@0fa8b47660e8, ObfuscationProject@bd7e999e7acf, ObfuscationEvidence@73025738eb38.
+Generated 2026-12-30T10:24:30+00:00 from ObfuscationOS@f044153c7ab6, ObfuscationKernel@8690783dd6b4, SysToolchain@0fa8b47660e8, ObfuscationProject@eca426cec886, ObfuscationEvidence@73025738eb38.
 
 State is the declared judgement from the plans; presence counts declared paths found on main; checks are hosted commands (run).
 
@@ -15,7 +15,7 @@ State is the declared judgement from the plans; presence counts declared paths f
 | 窗口合成器 | 新增 | 原生 | 2/2 | — | feat/compositor | 原生窗口合成器为默认；Wayland 合成器是构建选项，供第三方程序使用。两者都是独立进程，一个镜像只带一种 |
 | greeter · 桌面外壳 | 新增 | 原生 | 2/2 | — | feat/compositor | 首次建账户、登录、任务栏、启动器、锁屏和通知；崩溃后由会话服务处理，窗口不丢 |
 | Terminal · Files · Editor · Settings · Tasks · Logs | 迁移 | 原生 | 6/6 | — | feat/desktop-apps | 六个应用都是独立进程，走自有窗口协议或 Wayland；在十个 profile 上通过桌面流程 |
-| 包管理 · 安装器 · 恢复 | 新增 | 原生 | 3/3 | — | feat/packages-installer | 签名软件包、本地与 HTTP 仓库、回滚、安装器、恢复镜像；Python 已作为软件包验证 |
+| 包管理 · 安装器 · 恢复 | 新增 | 原生 | 2/3 | — | feat/packages-installer | 签名软件包、本地与 HTTP 仓库、回滚、安装器、恢复镜像；Python 已作为软件包验证 |
 
 ## 系统服务 · OS · PID 1 监督
 

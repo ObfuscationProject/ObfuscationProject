@@ -807,6 +807,12 @@ the i386 image in CI. Pinned with the kernel above. Validation: a green run on t
 commit; release archives unpacked, installed to and driven through the whole desktop
 workflow profile by profile (`feat/alpha-2`). Next: the release branch and alpha 2.
 
+Merged 2026-12-30: the release branch of alpha 2, OS PR #62 (`feat/alpha-2`). Validation:
+a green run on the head commit; the archives of all ten profiles unpacked, a package
+installed over a reboot and the whole desktop workflow; USB sticks exchanged and pulled on
+the six profiles with a USB controller. Next: the archives built from main, then the
+question to publish them.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

@@ -821,6 +821,20 @@ Merged 2026-12-30: OS PR #63 (`fix/release-sums`). The checksum step of the rele
 accepts a package that some profiles lack. The alpha 2 set was built from the commit
 before it, c6a6f255, and passes the repaired check; it waits for the word to publish.
 
+Merged 2026-12-30: kernel PR #66 (`feat/udp-file-calls`). UDP sockets take `read`, `write`,
+`readv` and `writev`; `poll` finds devices such as `/dev/null` ready; `statfs` answers for
+`/dev`, `/proc` and `/sys`; paths that end in the root, `.` or `..` give Linux's errors.
+`tests/linux/udp_files.c` and `file_answers.c` pass on Linux and in the guest on ten profiles.
+
+Merged 2026-12-30: kernel PR #67 (`feat/smaps`). `/proc/PID/smaps` lists what every mapping
+keeps in memory and how much of it is shared. `tests/linux/smaps.c` passes on Linux and in
+the guest on ten profiles.
+
+Merged 2026-12-30: OS PR #64 (`feat/commands`). BusyBox gains `df`, `killall`, `pstree`,
+`lsof`, `fuser`, `nice`, `renice`, `setsid`, `time`, `flock`, `fsync`, `mkfifo`, `mountpoint`,
+`xz`, `ed`, `rev`, `ts`, `factor`, `dos2unix`, `nc` and `nslookup`; `less` stays a store
+package. A patch to its shell keeps the prompt after `bg`. None of these three is in alpha 2.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

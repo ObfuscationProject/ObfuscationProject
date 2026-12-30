@@ -813,6 +813,10 @@ installed over a reboot and the whole desktop workflow; USB sticks exchanged and
 the six profiles with a USB controller. Next: the archives built from main, then the
 question to publish them.
 
+Merged 2026-12-30: kernel PR #65 (`fix/bench-paths`). No tracked file names a developer's
+own directories any more, and CI checks it; the release tool had refused the source
+archive. No kernel code changes.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

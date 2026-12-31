@@ -876,6 +876,13 @@ tried, and the option stays off by default. The kernel runs dynamically linked p
 unmodified glibc, except those linked below 1 GiB. The application SDK can carry a static hosted C++
 library, and ObfuscationPorts builds PACE and Mesa with it.
 
+Merged 2026-12-31: kernel PRs #77 and #78, OS PRs #71 to #74, ObfuscationPorts PRs #7 and #8, module
+ABI 110. The x86_64 kernel runs at high addresses and programs own 64 KiB to 2 GiB, so ordinary Linux
+programs linked at 0x400000 start. glibc 2.44 is an optional store package on x86_64, and all 19 checks
+of its gate pass. The desktop runs on the display of Linux's unmodified `virtio_gpu` and survives the
+end of that driver (QEMU, x86_64). An image can take BusyBox, Vim and the Wayland libraries as pinned
+stages of ObfuscationPorts. PACE is offered on i386, aarch64 and arm32 too.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

@@ -867,6 +867,15 @@ the native driver takes over when the Linux driver does not attach. `scripts/tes
 --linux-driver` runs the network gates of the OS on unmodified `virtio_net`. `liblinux` gives the
 driver room for fast peers and link changes and builds the packages.
 
+Merged 2026-12-31: kernel PRs #73 to #76, OS PRs #68 to #70, and seven branches of liblinux and
+ObfuscationPorts, no ABI change. A driver domain can own a PCI function with MSI-X interrupts, a
+network and a graphics domain run side by side, and the kernel serves the DRM nodes of a graphics
+driver under `/dev/dri`. Unmodified `virtio_net`, `e1000e`, `igb` and `virtio-gpu` of Linux 6.18.68
+work in QEMU on x86_64 and aarch64. Mesa renders through `virtio-gpu` on x86_64. No real card has been
+tried, and the option stays off by default. The kernel runs dynamically linked programs of an
+unmodified glibc, except those linked below 1 GiB. The application SDK can carry a static hosted C++
+library, and ObfuscationPorts builds PACE and Mesa with it.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

@@ -10,6 +10,8 @@ and holds the cross-component plan. It contains no product source.
 | [ObfuscationOS](https://github.com/ObfuscationProject/ObfuscationOS) | Distribution: userland, PID 1, drivers, desktop, rootfs; consumes the SDK |
 | [SysToolchain](https://github.com/ObfuscationProject/SysToolchain) | Reproducible GCC/Binutils/QEMU builds for ten targets |
 | [ObfuscationRepo](https://github.com/ObfuscationProject/ObfuscationRepo) | xmake package repository (`systoolchain`) |
+| [ObfuscationPorts](https://github.com/ObfuscationProject/ObfuscationPorts) | Third-party programs for the package store, built with the OS's application SDK |
+| [liblinux](https://github.com/ObfuscationProject/liblinux) | MIT runtime that hosts unmodified Linux drivers in the kernel's driver domain |
 | [ObfuscationEvidence](https://github.com/ObfuscationProject/ObfuscationEvidence) | Qualification receipts, status snapshots, frozen history |
 
 ## Set up

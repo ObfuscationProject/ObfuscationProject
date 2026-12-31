@@ -852,6 +852,14 @@ platform instead of epoll. The application SDK gained what recipes in a separate
 need: recipes for twelve store packages build outside the OS tree, with files identical to the
 tree's on x86_64.
 
+Started 2026-12-31: two new components. ObfuscationPorts holds twelve
+third-party packages built with the application SDK of ObfuscationOS (CI green
+on x86_64 and arm32). liblinux is an MIT runtime for unmodified Linux drivers.
+With it, `virtio_net.c` of Linux 6.18.68 carries traffic in the hosted tests.
+The kernel's driver domain that hosts it is merged (Kernel PR 70), off by
+default. The recipes in the OS repository stay until a release has been built
+from ObfuscationPorts.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |
@@ -888,9 +896,9 @@ qualification; per-feature and per-board worktrees.
   profiles, C++ (libstdc++) and the existing ports.
 - **Event queue.** Merged with PACE as its first user. The desktop and the
   services can move to it next, after measuring where epoll costs them time.
-- **Repositories.** The third-party packages move first, to ObfuscationPorts,
-  then liblinux with the Linux drivers. The system's own programs stay in
-  ObfuscationOS until the GUI library is stable.
+- **Repositories.** ObfuscationPorts and liblinux exist. TinyCC, CPython, PACE,
+  Vim, BusyBox and the Wayland libraries still have to move. The system's own
+  programs stay in ObfuscationOS until the GUI library is stable.
 
 ## Dependency graph
 

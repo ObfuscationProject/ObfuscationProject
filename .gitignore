@@ -4,6 +4,8 @@
 /ObfuscationRepo/
 /SysToolchain/
 /ObfuscationEvidence/
+/ObfuscationPorts/
+/liblinux/
 # Worktrees and the evidence archive symlink.
 /wt/
 /build

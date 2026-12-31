@@ -860,6 +860,13 @@ The kernel's driver domain that hosts it is merged (Kernel PR 70), off by
 default. The recipes in the OS repository stay until a release has been built
 from ObfuscationPorts.
 
+Merged 2026-12-31: kernel PR #72 and OS PR #67, no ABI change. The kernel loads the package of
+a Linux driver, `/lib/modules/linux-net.okdrv`, from the boot archive and starts it in a driver
+domain before the file systems. A domain that ends is started again from the copy it keeps, and
+the native driver takes over when the Linux driver does not attach. `scripts/test_net_services.py
+--linux-driver` runs the network gates of the OS on unmodified `virtio_net`. `liblinux` gives the
+driver room for fast peers and link changes and builds the packages.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

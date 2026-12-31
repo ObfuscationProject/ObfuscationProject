@@ -845,6 +845,13 @@ Merged 2026-12-30: kernel PR #68 (`feat/kernel-next`) and OS PR #65 (`feat/pmap`
 `/proc/PID/maps` end as on Linux, hosted tests no longer share xmake's temporary directory,
 and BusyBox has `pmap`.
 
+Merged 2026-12-31: kernel PR #69 and OS PR #66 (both `feat/event-queue`), module ABI 109,
+UAPI 0.25.0. The kernel has a completion queue of its own, `/dev/events`: programs submit
+waits and transfers in batches and collect the results. PACE 1.3.11 uses it as a native
+platform instead of epoll. The application SDK gained what recipes in a separate repository
+need: recipes for twelve store packages build outside the OS tree, with files identical to the
+tree's on x86_64.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |
@@ -879,13 +886,11 @@ qualification; per-feature and per-board worktrees.
   standard I/O and its Linux-style system calls. `docs/PERFORMANCE_VS_LINUX.md`
   in the kernel (in progress) gives the first numbers. A change needs all ten
   profiles, C++ (libstdc++) and the existing ports.
-- **Event queue.** Our own completion queue, `/dev/events`, beside epoll. The
-  design is written (Kernel branch `astra/event-queue-design`,
-  `docs/plans/EVENT_QUEUE.md`). The owner decided on 2026-12-29 to build it
-  after alpha 2. PACE is its first user, then the desktop and the services.
-- **Repositories.** After alpha 2, liblinux with the Linux drivers and the
-  third-party packages get repositories of their own. The system's own
-  programs stay in ObfuscationOS until the GUI library is stable.
+- **Event queue.** Merged with PACE as its first user. The desktop and the
+  services can move to it next, after measuring where epoll costs them time.
+- **Repositories.** The third-party packages move first, to ObfuscationPorts,
+  then liblinux with the Linux drivers. The system's own programs stay in
+  ObfuscationOS until the GUI library is stable.
 
 ## Dependency graph
 

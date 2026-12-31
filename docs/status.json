@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-31T01:44:25+00:00",
+ "generated": "2026-12-31T02:30:15+00:00",
  "heads": {
   "ObfuscationOS": "c72228cb009f",
-  "ObfuscationKernel": "625103c6e6a1",
+  "ObfuscationKernel": "da716d373fcb",
   "SysToolchain": "0fa8b47660e8",
-  "ObfuscationProject": "f682e4ab9a2e",
+  "ObfuscationProject": "1aa2cc93a173",
   "ObfuscationEvidence": "73025738eb38"
  },
  "checks_run": true,
@@ -925,7 +925,7 @@
     {
      "command": "python3 scripts/sync.py --validate",
      "ok": true,
-     "detail": "manifest: 5 components, ok"
+     "detail": "manifest: 7 components, ok"
     }
    ]
   },

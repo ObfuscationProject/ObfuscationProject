@@ -883,6 +883,11 @@ of its gate pass. The desktop runs on the display of Linux's unmodified `virtio_
 end of that driver (QEMU, x86_64). An image can take BusyBox, Vim and the Wayland libraries as pinned
 stages of ObfuscationPorts. PACE is offered on i386, aarch64 and arm32 too.
 
+Merged 2026-12-31: kernel PR #79 and OS PR #75, no ABI change. Linux programs get answers for extended
+attributes, rseq and `time`. Eighteen uses of unchanged Ubuntu programs (git, gcc, python3, perl and
+others) pass in an x86_64 guest. A release can be built from a pinned set of ObfuscationPorts. An
+unpublished x86_64 release was assembled that way and installed in QEMU. The other profiles are next.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

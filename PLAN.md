@@ -897,6 +897,13 @@ x86_64, aarch64 and rv64 as an experiment. NetSurf is a store package and talks 
 ObfuscationPorts built the whole release set for ten profiles; every difference to the recipes in ObfuscationOS is
 explained (receipts of ObfuscationPorts@965cf41).
 
+Merged 2027-01-01, module ABI 111 (tag `sdk-abi111-uapi0.25`): kernel PRs #83 and #84, OS PR #81. Programs linked at
+fixed low addresses run on aarch64, i386 and rv64 as on x86_64: the i386 kernel moved high, and aarch64 keeps low
+device memory out of process translations. glibc passes its 19 guest checks on those three in debug and release, and
+the i386 desktop gate passes on the new map. i386, rv32 and arm32 start secondary processors, and CI boots six profiles
+with two. Blocked waits cost less, event queues watch windows, input, audio and children, and shutdown no longer
+refuses over closing TCP connections. Guest gates for write stalls and NetSurf are in the OS repository.
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |

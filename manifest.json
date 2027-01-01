@@ -10,12 +10,12 @@
     "ObfuscationKernel": {
       "url": "https://github.com/ObfuscationProject/ObfuscationKernel.git",
       "branch": "main",
-      "commit": "8c54d5f4b1fbd8c0d28b82fe4ac683007e378121"
+      "commit": "8212fc4e94ccacb560fbf1e56b9720400d257546"
     },
     "ObfuscationOS": {
       "url": "https://github.com/ObfuscationProject/ObfuscationOS.git",
       "branch": "main",
-      "commit": "bedbf5141d61bdc29d3c94dd50a2ee492d3ed261"
+      "commit": "d7ac24119b5f1114ad37f4218004754a2eaa4687"
     },
     "SysToolchain": {
       "url": "https://github.com/ObfuscationProject/SysToolchain.git",

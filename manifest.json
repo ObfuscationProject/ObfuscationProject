@@ -10,12 +10,12 @@
     "ObfuscationKernel": {
       "url": "https://github.com/ObfuscationProject/ObfuscationKernel.git",
       "branch": "main",
-      "commit": "94845cb9fa5e9b77270eb13482b5bc880c30b706"
+      "commit": "8c54d5f4b1fbd8c0d28b82fe4ac683007e378121"
     },
     "ObfuscationOS": {
       "url": "https://github.com/ObfuscationProject/ObfuscationOS.git",
       "branch": "main",
-      "commit": "a0c77332eb55413eb1a58695f87e3c8ab0d6875b"
+      "commit": "bedbf5141d61bdc29d3c94dd50a2ee492d3ed261"
     },
     "SysToolchain": {
       "url": "https://github.com/ObfuscationProject/SysToolchain.git",
@@ -30,12 +30,12 @@
     "ObfuscationEvidence": {
       "url": "https://github.com/ObfuscationProject/ObfuscationEvidence.git",
       "branch": "main",
-      "commit": "e362e1cb08247f86c4dad558bb44bd4e20bc5083"
+      "commit": "efee4a8f0ab6ede8b74db0aaf07c9091b9822263"
     },
     "ObfuscationPorts": {
       "url": "https://github.com/ObfuscationProject/ObfuscationPorts.git",
       "branch": "main",
-      "commit": "965cf4144dff2bafe464a3a609ea25fcb7809519"
+      "commit": "7586418e5a1ac6e313d959f621a2df386e5d7ae3"
     },
     "liblinux": {
       "url": "https://github.com/ObfuscationProject/liblinux.git",

@@ -888,6 +888,15 @@ attributes, rseq and `time`. Eighteen uses of unchanged Ubuntu programs (git, gc
 others) pass in an x86_64 guest. A release can be built from a pinned set of ObfuscationPorts. An
 unpublished x86_64 release was assembled that way and installed in QEMU. The other profiles are next.
 
+Merged 2027-01-01: kernel PRs #80 to #82, OS PRs #76 to #80 and ObfuscationPorts PR #9, no ABI change. The
+interface headers in `include/ok/uapi` are MPL-2.0. Journal writes no longer hold up the picture for as long, and
+file faults and event descriptors cost less. The desktop gains Music, Clock, a fuller terminal and Text Editor,
+better pinyin, emoji and more scripts, and a rewritten guide. Daily limits of alpha 2 are gone: a full disk at account
+creation, the login language, hard links and protected logs. Release launchers accept two or four processors on
+x86_64, aarch64 and rv64 as an experiment. NetSurf is a store package and talks to our window service directly.
+ObfuscationPorts built the whole release set for ten profiles; every difference to the recipes in ObfuscationOS is
+explained (receipts of ObfuscationPorts@965cf41).
+
 ## P2: platform and protocols
 
 | Worktree | Component | Size | Depends on |
